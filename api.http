@@ -1,0 +1,135 @@
+### 🌐 Base URL
+@baseUrl = http://127.0.0.1:8000
+
+### 🧾 Register new user
+POST {{baseUrl}}/auth/users/
+Content-Type: application/json
+
+{
+    "email": "sosoz@gmail.com",
+    "password": "Seriouslybro89$",
+    "first_name": "aligator",
+    "last_name": "red"
+}
+
+### ✅ Login (Token-based)
+POST {{baseUrl}}/auth/token/login/
+Content-Type: application/json
+
+{
+    "email": "soso@gmail.com",
+    "password": "Seriouslybro89$"
+}
+### ✅ Login (Token-based)
+POST {{baseUrl}}/auth/jwt/create/
+Content-Type: application/json
+
+{
+    "email": "soso@gmail.com",
+    "password": "Seriouslybro89$"
+}
+
+# ### 🔓 Logout
+# POST {{baseUrl}}/auth/token/logout/
+# Authorization: Token {{your_token_here}}
+
+### 👤 Get current user
+GET {{baseUrl}}/auth/users/me/
+Authorization: Token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyNzc5NDkyLCJpYXQiOjE3NjI3NzkxOTIsImp0aSI6ImI5Y2JlZDYwNzkyMzRmNjZhODZiYjQ4OWRlYTUwM2M5IiwidXNlcl9pZCI6IjMifQ.QtaZcyqI9VUbbD1eCFNdiESLAb-dVzmmZtb0QVXkLJw
+# ### ✏️ Update current user
+# PUT {{baseUrl}}/auth/users/me/
+# Authorization: Token {{your_token_here}}
+# Content-Type: application/json
+
+###
+GET {{baseUrl}}/auth/users/me/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYyNzc5NDkyLCJpYXQiOjE3NjI3NzkxOTIsImp0aSI6ImI5Y2JlZDYwNzkyMzRmNjZhODZiYjQ4OWRlYTUwM2M5IiwidXNlcl9pZCI6IjMifQ.QtaZcyqI9VUbbD1eCFNdiESLAb-dVzmmZtb0QVXkLJw
+
+# {
+#     "first_name": "Updated",
+#     "last_name": "User",
+#     "bio": "I love coding!"
+# }
+
+
+# ############################################################
+# # 🏠 ADDRESS API
+# ############################################################
+
+# ### ➕ Create address
+# POST {{baseUrl}}/api/address/
+# Authorization: Token {{your_token_here}}
+# Content-Type: application/json
+
+# {
+#     "city": "Addis Ababa",
+#     "region": "Oromia",
+#     "home_address": "4-kilo"
+# }
+
+# ### 📋 Get all addresses
+# GET {{baseUrl}}/api/address/
+# Authorization: Token {{your_token_here}}
+
+# ### 🔍 Get single address
+# GET {{baseUrl}}/api/address/1/
+# Authorization: Token {{your_token_here}}
+
+# ### ✏️ Update address
+# PUT {{baseUrl}}/api/address/1/
+# Authorization: Token {{your_token_here}}
+# Content-Type: application/json
+
+# {
+#     "city": "Adama",
+#     "region": "Oromia",
+#     "home_address": "Near Bus Station"
+# }
+
+# ### ❌ Delete address
+# DELETE {{baseUrl}}/api/address/1/
+# Authorization: Token {{your_token_here}}
+
+
+# ############################################################
+# # 🎉 EVENT API
+# ############################################################
+
+# ### ➕ Create event
+# POST {{baseUrl}}/api/event/
+# Authorization: Token {{your_token_here}}
+# Content-Type: application/json
+
+# {
+#     "title": "Concert Night",
+#     "description": "An amazing live concert!",
+#     "location_id": 1,
+#     "start_time": "2025-11-10 19:00",
+#     "end_time": "2025-11-10 22:00",
+#     "guest_fullname": "Guest Name",
+#     "guest_email": "guest@example.com"
+# }
+
+# ### 📋 Get all events
+# GET {{baseUrl}}/api/event/
+# Authorization: Token {{your_token_here}}
+
+# ### 🔍 Get single event
+# GET {{baseUrl}}/api/event/1/
+# Authorization: Token {{your_token_here}}
+
+# ### ✏️ Update event
+# PUT {{baseUrl}}/api/event/1/
+# Authorization: Token {{your_token_here}}
+# Content-Type: application/json
+
+# {
+#     "title": "Updated Concert Title",
+#     "description": "Updated description of the event",
+#     "start_time": "2025-11-10 20:00",
+#     "end_time": "2025-11-10 23:00"
+# }
+
+# ### ❌ Delete event
+# DELETE {{baseUrl}}/api/event/1/
+# Authorization: Token {{your_token_here}}
